@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Monitor Pro UZ+ | O‘qituvchi va talaba paneli</title>
+  <meta name="description" content="O‘qituvchi monitoring paneli va talaba test panelini birlashtirgan o‘zbekcha loyiha." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="shell topbar">
+    <div>
+      <p class="eyebrow">Muallif: Rustamov Mirodiljon Muhammadjanovich</p>
+      <h1>Student Monitor Pro UZ+</h1>
+      <p class="subtitle">O‘qituvchi monitoringi, talabalar natijalarini tahlil qilish, risklarni aniqlash va talaba uchun “Tibbiyotda axborot texnologiyalari” fanidan 20 savollik test modulini birlashtirgan loyiha.</p>
+    </div>
+    <div class="topbar-actions">
+      <div id="teacherInfo" class="teacher-chip hidden">
+        <strong id="teacherNameChip">-</strong>
+        <small id="teacherRoleChip">-</small>
+      </div>
+      <span id="storageBadge" class="status-badge">Offline rejim</span>
+      <button id="syncBtn" class="secondary" type="button">Bulut bilan sinxronlash</button>
+      <button id="logoutBtn" class="secondary hidden" type="button">Chiqish</button>
+    </div>
+  </header>
+
+  <main class="shell layout">
+    <section class="panel mode-panel">
+      <div class="section-head compact">
+        <div>
+          <p class="eyebrow">Panel tanlash</p>
+          <h2>Kerakli bo‘limni oching</h2>
+        </div>
+      </div>
+      <div class="mode-switcher">
+        <button id="showTeacherPanelBtn" class="mode-btn active" type="button">O‘qituvchi paneli</button>
+        <button id="showStudentPanelBtn" class="mode-btn" type="button">Talaba paneli</button>
+      </div>
+    </section>
+
+    <section id="teacherPanelSection" class="panel-stack">
+      <section id="teacherLoginCard" class="panel auth-inline-card">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">O‘qituvchi paneli</p>
+            <h2>Tizimga kirish</h2>
+          </div>
+          <span class="small-badge">Himoyalangan bo‘lim</span>
+        </div>
+        <p class="subtitle auth-subtitle">Monitoring, tavsiyalar, eksport va talabalar test natijalarini ko‘rish uchun o‘qituvchi akkaunti bilan kiring.</p>
+
+        <form id="loginForm" class="auth-form">
+          <label>Login
+            <input type="text" id="loginUsername" placeholder="Loginni kiriting" autocomplete="username" required />
+          </label>
+          <label>Parol
+            <input type="password" id="loginPassword" placeholder="Parolni kiriting" autocomplete="current-password" required />
+          </label>
+          <div class="actions">
+            <button type="submit">Panelga kirish</button>
+          </div>
+        </form>
+
+        <div class="auth-demo">
+          <strong>Demo akkauntlar</strong>
+          <p><span>1-login:</span> teacher <b>|</b> <span>Parol:</span> Teacher2026</p>
+          <p><span>2-login:</span> admin <b>|</b> <span>Parol:</span> Admin2026</p>
+        </div>
+
+        <p id="loginError" class="auth-error"></p>
+      </section>
+
+      <section id="teacherDashboard" class="hidden">
+        <section class="hero-grid">
+          <article class="metric-card primary">
+            <span>Yozuvlar soni</span>
+            <strong id="recordCount">0</strong>
+            <small>Barcha saqlangan monitoring yozuvlari</small>
+          </article>
+          <article class="metric-card">
+            <span>Talabalar soni</span>
+            <strong id="uniqueStudentCount">0</strong>
+            <small>Takrorlanmaydigan talabalar</small>
+          </article>
+          <article class="metric-card">
+            <span>O‘rtacha ball</span>
+            <strong id="averageScore">0</strong>
+            <small>Joriy bazadagi umumiy ko‘rsatkich</small>
+          </article>
+          <article class="metric-card danger-soft">
+            <span>Risk guruhi</span>
+            <strong id="riskCount">0</strong>
+            <small>Tezkor pedagogik yordam talab etiladi</small>
+          </article>
+          <article class="metric-card success-soft">
+            <span>Yuqori natija</span>
+            <strong id="excellentCount">0</strong>
+            <small>86 balldan yuqori natijalar</small>
+          </article>
+          <article class="metric-card warning-soft">
+            <span>Eng yaxshi guruh</span>
+            <strong id="bestGroup">-</strong>
+            <small>O‘rtacha ball bo‘yicha yetakchi guruh</small>
+          </article>
+          <article class="metric-card">
+            <span>Test topshirishlar</span>
+            <strong id="submissionCount">0</strong>
+            <small>Talaba panelidan yuborilgan natijalar</small>
+          </article>
+          <article class="metric-card">
+            <span>Test o‘rtacha natijasi</span>
+            <strong id="submissionAverage">0</strong>
+            <small>20 savollik test bo‘yicha umumiy ko‘rsatkich</small>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <section class="stack sticky-stack">
+            <section class="panel">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Kirish va boshqaruv</p>
+                  <h2>O‘qituvchi profili</h2>
+                </div>
+                <span id="accountBadge" class="small-badge">Faol sessiya</span>
+              </div>
+              <div class="profile-card">
+                <div>
+                  <span class="profile-label">F.I.Sh.</span>
+                  <strong id="teacherFullName">-</strong>
+                </div>
+                <div>
+                  <span class="profile-label">Rol</span>
+                  <strong id="teacherRole">-</strong>
+                </div>
+                <div>
+                  <span class="profile-label">Mutaxassislik</span>
+                  <strong id="teacherSubject">-</strong>
+                </div>
+                <div>
+                  <span class="profile-label">Oxirgi kirish</span>
+                  <strong id="teacherLastLogin">-</strong>
+                </div>
+              </div>
+              <div class="actions top-gap">
+                <button id="openPasswordModalBtn" type="button" class="secondary">Parolni yangilash</button>
+                <button id="seedDemoBtn" type="button" class="secondary">Demo ma’lumot</button>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Kiritish va tahrirlash</p>
+                  <h2>Talaba yozuvi</h2>
+                </div>
+                <span id="formModeBadge" class="small-badge">Yangi yozuv</span>
+              </div>
+
+              <form id="studentForm" class="form-grid">
+                <input type="hidden" id="recordId" />
+
+                <label>Talaba ID
+                  <input type="text" id="studentId" placeholder="Masalan: ADTI-2026-001" required />
+                </label>
+                <label>F.I.Sh.
+                  <input type="text" id="fullName" placeholder="Talabaning to‘liq ismi" required />
+                </label>
+                <label>Guruh
+                  <input type="text" id="groupName" placeholder="Masalan: 2-kurs 101-guruh" required />
+                </label>
+                <label>Fan
+                  <input type="text" id="subject" placeholder="Masalan: Tibbiyotda axborot texnologiyalari" required />
+                </label>
+                <label>O‘qituvchi
+                  <input type="text" id="teacher" placeholder="Masalan: Rustamov M.M." />
+                </label>
+                <label>Semestr
+                  <input type="text" id="semester" placeholder="Masalan: 2025/2026, 2-semestr" />
+                </label>
+                <label>Sana
+                  <input type="date" id="recordDate" required />
+                </label>
+                <label>Holat
+                  <select id="status">
+                    <option value="Faol">Faol</option>
+                    <option value="Qayta nazorat">Qayta nazorat</option>
+                    <option value="Akademik qarzdor">Akademik qarzdor</option>
+                    <option value="Nazorat ostida">Nazorat ostida</option>
+                  </select>
+                </label>
+
+                <div class="scores-block full-span">
+                  <div class="section-head compact">
+                    <div>
+                      <p class="eyebrow">Baholash mezonlari</p>
+                      <h3>100 ballik tizim</h3>
+                    </div>
+                    <button type="button" id="calculateBtn" class="secondary">Hisoblash</button>
+                  </div>
+
+                  <div class="form-grid score-grid">
+                    <label>Test (30%)
+                      <input type="number" id="testScore" min="0" max="100" value="0" required />
+                    </label>
+                    <label>Amaliyot (25%)
+                      <input type="number" id="practicalScore" min="0" max="100" value="0" required />
+                    </label>
+                    <label>Mustaqil ish (15%)
+                      <input type="number" id="independentScore" min="0" max="100" value="0" required />
+                    </label>
+                    <label>Davomat (10%)
+                      <input type="number" id="attendanceScore" min="0" max="100" value="0" required />
+                    </label>
+                    <label>Oraliq nazorat (10%)
+                      <input type="number" id="midtermScore" min="0" max="100" value="0" required />
+                    </label>
+                    <label>Yakuniy nazorat (10%)
+                      <input type="number" id="finalScore" min="0" max="100" value="0" required />
+                    </label>
+                  </div>
+                </div>
+
+                <label class="full-span">Izoh / pedagogik eslatma
+                  <textarea id="notes" rows="4" placeholder="Talabaning kuchli va sust tomonlari, tavsiya, qayta ishlash rejasi..."></textarea>
+                </label>
+
+                <div class="result-box full-span">
+                  <div>
+                    <span>Umumiy ball</span>
+                    <strong id="totalResult">0</strong>
+                  </div>
+                  <div>
+                    <span>Toifa</span>
+                    <strong id="categoryResult">-</strong>
+                  </div>
+                  <div>
+                    <span>Ustuvorlik</span>
+                    <strong id="priorityResult">-</strong>
+                  </div>
+                  <div>
+                    <span>Avtomatik tavsiya</span>
+                    <strong id="commentResult">-</strong>
+                  </div>
+                  <div class="full-span">
+                    <span>Risk indikatorlari</span>
+                    <div id="flagResult" class="flag-list empty-text">Hozircha aniqlanmadi</div>
+                  </div>
+                  <div class="full-span">
+                    <span>Individual reja</span>
+                    <div id="recommendationResult" class="recommendation-box empty-text">Tizim tavsiyasi hisoblangandan keyin shu yerda chiqadi.</div>
+                  </div>
+                </div>
+
+                <div class="actions full-span">
+                  <button type="submit" id="saveBtn">Saqlash</button>
+                  <button type="button" id="resetFormBtn" class="secondary">Bekor qilish</button>
+                  <button type="button" id="exportCsvBtn" class="secondary">CSV eksport</button>
+                  <button type="button" id="exportJsonBtn" class="secondary">JSON zaxira</button>
+                  <label class="import-label secondary">
+                    JSON import
+                    <input type="file" id="importJsonInput" accept="application/json" hidden />
+                  </label>
+                  <button type="button" id="clearAllBtn" class="danger">Bazani tozalash</button>
+                </div>
+              </form>
+            </section>
+          </section>
+
+          <section class="stack">
+            <section class="panel">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Tezkor kuzatuv</p>
+                  <h2>Risk va tavsiyalar</h2>
+                </div>
+              </div>
+              <div id="attentionList" class="attention-list"></div>
+            </section>
+
+            <section class="double-grid">
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow">Qidirish va saralash</p>
+                    <h2>Monitoring filtrlari</h2>
+                  </div>
+                </div>
+                <div class="filters-grid compact-grid">
+                  <label>Qidiruv
+                    <input type="search" id="searchInput" placeholder="Talaba, ID, guruh yoki fan bo‘yicha..." />
+                  </label>
+                  <label>Guruh
+                    <select id="groupFilter">
+                      <option value="">Barchasi</option>
+                    </select>
+                  </label>
+                  <label>Fan
+                    <select id="subjectFilter">
+                      <option value="">Barchasi</option>
+                    </select>
+                  </label>
+                  <label>Toifa
+                    <select id="categoryFilter">
+                      <option value="">Barchasi</option>
+                      <option value="A'lo">A'lo</option>
+                      <option value="Yaxshi">Yaxshi</option>
+                      <option value="Qoniqarli">Qoniqarli</option>
+                      <option value="Risk guruhi">Risk guruhi</option>
+                    </select>
+                  </label>
+                  <label>Saralash
+                    <select id="sortSelect">
+                      <option value="date_desc">Yangi sanadan eski sanaga</option>
+                      <option value="date_asc">Eski sanadan yangi sanaga</option>
+                      <option value="score_desc">Ball bo‘yicha kamayish</option>
+                      <option value="score_asc">Ball bo‘yicha o‘sish</option>
+                      <option value="name_asc">F.I.Sh. bo‘yicha A-Z</option>
+                    </select>
+                  </label>
+                  <div class="filter-actions">
+                    <button id="resetFiltersBtn" class="secondary" type="button">Filtrlarni tozalash</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow">Test moduli</p>
+                    <h2>Talaba panelidagi test haqida</h2>
+                  </div>
+                </div>
+                <div class="info-grid">
+                  <div class="info-card">
+                    <span>Fan</span>
+                    <strong>Tibbiyotda axborot texnologiyalari</strong>
+                  </div>
+                  <div class="info-card">
+                    <span>Savollar soni</span>
+                    <strong>20 ta</strong>
+                  </div>
+                  <div class="info-card">
+                    <span>Variantlar</span>
+                    <strong>Har savolda 4 ta</strong>
+                  </div>
+                  <div class="info-card">
+                    <span>Baholash</span>
+                    <strong>Avtomatik</strong>
+                  </div>
+                </div>
+              </section>
+            </section>
+
+            <section class="panel">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Asosiy monitoring jurnali</p>
+                  <h2>Talabalar jadvali</h2>
+                </div>
+                <span id="tableSummary" class="small-badge">0 ta yozuv</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Sana</th>
+                      <th>ID</th>
+                      <th>F.I.Sh.</th>
+                      <th>Guruh</th>
+                      <th>Fan</th>
+                      <th>Ball</th>
+                      <th>Toifa</th>
+                      <th>Ustuvorlik</th>
+                      <th>Holat</th>
+                      <th>Harakat</th>
+                    </tr>
+                  </thead>
+                  <tbody id="studentTableBody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="double-grid">
+              <section class="panel">
+                <div class="section-head compact">
+                  <div>
+                    <p class="eyebrow">Vizual tahlil</p>
+                    <h2>Toifalar taqsimoti</h2>
+                  </div>
+                </div>
+                <canvas id="categoryChart" height="220"></canvas>
+              </section>
+
+              <section class="panel">
+                <div class="section-head compact">
+                  <div>
+                    <p class="eyebrow">Vizual tahlil</p>
+                    <h2>Fanlar bo‘yicha o‘rtacha ball</h2>
+                  </div>
+                </div>
+                <canvas id="subjectChart" height="220"></canvas>
+              </section>
+            </section>
+
+            <section class="double-grid">
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow">Guruh kesimidagi hisobot</p>
+                    <h2>Agregatsiyalangan tahlil</h2>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Guruh</th>
+                        <th>Talabalar</th>
+                        <th>O‘rtacha ball</th>
+                        <th>Risklar</th>
+                        <th>Yuqori natija</th>
+                        <th>Holat</th>
+                      </tr>
+                    </thead>
+                    <tbody id="groupSummaryBody"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow">Talaba test natijalari</p>
+                    <h2>Yuborilgan testlar jurnali</h2>
+                  </div>
+                  <span id="submissionTableSummary" class="small-badge">0 ta topshirish</span>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Sana</th>
+                        <th>Talaba</th>
+                        <th>Guruh</th>
+                        <th>To‘g‘ri</th>
+                        <th>Foiz</th>
+                        <th>Daraja</th>
+                        <th>Tavsiya</th>
+                      </tr>
+                    </thead>
+                    <tbody id="submissionTableBody"></tbody>
+                  </table>
+                </div>
+              </section>
+            </section>
+          </section>
+        </section>
+      </section>
+    </section>
+
+    <section id="studentPanelSection" class="panel-stack hidden">
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Talaba paneli</p>
+            <h2>Tibbiyotda axborot texnologiyalari testi</h2>
+          </div>
+          <span class="small-badge">20 ta savol • 4 variant</span>
+        </div>
+        <p class="subtitle">Quyida faqat “Tibbiyotda axborot texnologiyalari” faniga oid 20 ta test savoli berilgan. Avval ma’lumotingizni kiriting, so‘ng testni boshlang.</p>
+
+        <div class="student-layout">
+          <section class="test-start-card">
+            <h3>Talaba ma’lumotlari</h3>
+            <form id="studentTestMetaForm" class="form-grid single-grid">
+              <label>Talaba ID
+                <input type="text" id="studentTestId" placeholder="Masalan: ADTI-2026-015" required />
+              </label>
+              <label>F.I.Sh.
+                <input type="text" id="studentTestFullName" placeholder="Talabaning to‘liq ismi" required />
+              </label>
+              <label>Guruh
+                <input type="text" id="studentTestGroup" placeholder="Masalan: 1-kurs 204-guruh" required />
+              </label>
+              <div class="actions">
+                <button id="startStudentTestBtn" type="submit">Testni boshlash</button>
+                <button id="resetStudentTestBtn" type="button" class="secondary">Tozalash</button>
+              </div>
+            </form>
+            <div class="student-meta-box">
+              <div>
+                <span>Fan</span>
+                <strong>Tibbiyotda axborot texnologiyalari</strong>
+              </div>
+              <div>
+                <span>Savollar</span>
+                <strong>20 ta</strong>
+              </div>
+              <div>
+                <span>Vaqt rejimi</span>
+                <strong>Real vaqt natija</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Test oynasi</p>
+                <h3>Test savollari</h3>
+              </div>
+              <span id="testStatusBadge" class="small-badge">Boshlanmagan</span>
+            </div>
+            <form id="studentTestForm" class="test-form hidden">
+              <div id="studentQuestionsWrap" class="questions-wrap"></div>
+              <div class="actions top-gap">
+                <button type="submit">Testni yakunlash</button>
+              </div>
+            </form>
+            <div id="studentTestHint" class="recommendation-box">Test boshlangandan keyin savollar shu yerda chiqadi.</div>
+          </section>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Natija</p>
+            <h2>Avtomatik baholash va tavsiya</h2>
+          </div>
+        </div>
+        <div class="student-result-grid">
+          <article class="metric-card primary">
+            <span>To‘g‘ri javoblar</span>
+            <strong id="studentCorrectCount">0 / 20</strong>
+            <small>Natija topshirilgach yangilanadi</small>
+          </article>
+          <article class="metric-card">
+            <span>Foiz</span>
+            <strong id="studentPercent">0%</strong>
+            <small>Umumiy natija</small>
+          </article>
+          <article class="metric-card">
+            <span>Daraja</span>
+            <strong id="studentLevel">-</strong>
+            <small>Baholash darajasi</small>
+          </article>
+        </div>
+        <div class="result-box top-gap">
+          <div class="full-span">
+            <span>Asosiy tavsiya</span>
+            <strong id="studentRecommendation">Test yakunlangandan keyin tavsiya chiqadi.</strong>
+          </div>
+          <div class="full-span">
+            <span>Kuchaytirish kerak bo‘lgan bo‘limlar</span>
+            <div id="studentWeakTopics" class="flag-list empty-text">Hozircha aniqlanmadi</div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <section id="passwordModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="section-head compact">
+        <div>
+          <p class="eyebrow">Xavfsizlik</p>
+          <h2>Parolni yangilash</h2>
+        </div>
+        <button id="closePasswordModalBtn" type="button" class="ghost">Yopish</button>
+      </div>
+      <form id="passwordForm" class="form-grid single-grid">
+        <label>Joriy parol
+          <input type="password" id="currentPassword" required />
+        </label>
+        <label>Yangi parol
+          <input type="password" id="newPassword" minlength="6" required />
+        </label>
+        <label>Yangi parolni tasdiqlang
+          <input type="password" id="confirmPassword" minlength="6" required />
+        </label>
+        <div class="actions full-span">
+          <button type="submit">Saqlash</button>
+        </div>
+      </form>
+      <p id="passwordMessage" class="auth-error"></p>
+    </div>
+  </section>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
